@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>PAW FX EA BRIDGE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">P</span><span>PAW FX <b>EA BRIDGE</b><small>TRADING AUTOMATION</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav>
+      <a class="nav-link active" href="#overview" data-page="overview"><span>▦</span> Overview</a>
+      <a class="nav-link" href="#accounts" data-page="accounts"><span>◈</span> Akun & Koneksi</a>
+      <a class="nav-link" href="#signals" data-page="signals"><span>⌁</span> Sinyal Trading</a>
+      <a class="nav-link" href="#positions" data-page="positions"><span>⇅</span> Posisi Trading</a>
+      <a class="nav-link" href="#risk" data-page="risk"><span>◇</span> Risk Management</a>
+      <a class="nav-link" href="#history" data-page="history"><span>◷</span> Riwayat</a>
+    </nav>
+    <div class="side-label">PREFERENCES</div>
+    <nav><a class="nav-link" href="#settings" data-page="settings"><span>⚙</span> Pengaturan</a></nav>
+    <div class="sidebar-bottom"><div class="support-dot"></div><div><b>Bridge status</b><small id="bridgeSide">Demo mode · API belum terhubung</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+      <div><div class="eyebrow">TRADING CONTROL CENTER</div><div class="top-title" id="pageTitle">Overview</div></div>
+      <div class="top-actions"><span class="market-pill"><i></i> MARKET WATCH <b>DEMO</b></span><button class="avatar" id="profileBtn">PW</button></div>
+    </header>
+    <section class="content">
+      <section class="page active" id="overview">
+        <div class="welcome"><div><div class="eyebrow gold-text">WELCOME TO YOUR COMMAND CENTER</div><h1>Trade smarter.<br><em>Stay in control.</em></h1><p>Pantau akun, sinyal, dan manajemen risiko MT4/MT5 dalam satu dashboard.</p></div><div class="hero-chip"><span class="pulse"></span><div><small>SYSTEM STATUS</small><b>DEMO PREVIEW</b></div></div></div>
+        <div class="notice"><span>ⓘ</span><div><b>Mode pratinjau</b><p>Angka dan aktivitas di halaman ini adalah data contoh. Belum terhubung ke broker atau MetaTrader.</p></div></div>
+        <div class="section-head"><div><div class="eyebrow">PERFORMANCE SNAPSHOT</div><h2>Ringkasan akun</h2></div><span class="date-label" id="todayLabel"></span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total Balance</span><span class="stat-icon">◈</span></div><strong id="balance">$10,000.00</strong><small class="muted">Demo account</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Equity</span><span class="stat-icon">⌁</span></div><strong id="equity">$10,125.50</strong><small class="positive">+$125.50 floating</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Profit Hari Ini</span><span class="stat-icon">↗</span></div><strong class="positive">+$86.40</strong><small class="muted">+0.86% dari balance</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Open Positions</span><span class="stat-icon">⇅</span></div><strong>02</strong><small class="muted">1 BUY · 1 SELL</small></article>
+        </div>
+        <div class="grid-two">
+          <article class="panel"><div class="panel-head"><div><div class="eyebrow">ACCOUNT CONNECTION</div><h3>Koneksi platform</h3></div><a href="#accounts" class="text-link">Kelola akun →</a></div>
+            <div class="platform-row"><div class="platform-logo">4</div><div class="platform-info"><b>MetaTrader 4</b><small>Belum terhubung · Demo</small></div><span class="status pending">OFFLINE</span></div>
+            <div class="platform-row"><div class="platform-logo">5</div><div class="platform-info"><b>MetaTrader 5</b><small>Belum terhubung · Demo</small></div><span class="status pending">OFFLINE</span></div>
+          </article>
+          <article class="panel"><div class="panel-head"><div><div class="eyebrow">EA CONTROL</div><h3>Kontrol Expert Advisor</h3></div><span class="status pending">STANDBY</span></div>
+            <div class="ea-control"><div><b>PAW FX AUTO EA</b><small>Eksekusi otomatis dinonaktifkan pada demo</small></div><label class="switch"><input type="checkbox" id="eaToggle"><span></span></label></div>
+            <div class="mini-grid"><div><small>Risk per trade</small><b id="riskMini">1.0%</b></div><div><small>Max posisi</small><b id="posMini">3</b></div></div>
+            <p class="muted tiny" id="eaMessage">Sambungkan bridge backend untuk mengaktifkan kontrol EA live.</p>
+          </article>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">LATEST ACTIVITY</div><h2>Aktivitas terbaru</h2></div><a href="#history" class="text-link">Lihat semua →</a></div>
+        <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>SYMBOL</th><th>TYPE</th><th>LOT</th><th>ENTRY</th><th>STATUS</th><th>PROFIT</th></tr></thead><tbody><tr><td><b>XAUUSD</b><small>Gold / USD</small></td><td><span class="buy-tag">BUY</span></td><td>0.02</td><td>2,340.50</td><td><span class="status open">OPEN</span></td><td class="positive">+$42.50</td></tr><tr><td><b>EURUSD</b><small>Euro / USD</small></td><td><span class="sell-tag">SELL</span></td><td>0.01</td><td>1.08420</td><td><span class="status open">OPEN</span></td><td class="positive">+$12.80</td></tr></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="accounts"><div class="page-intro"><div class="eyebrow">PLATFORM MANAGEMENT</div><h1>Akun & Koneksi</h1><p>Kelola terminal MetaTrader yang akan dihubungkan ke PAW FX EA BRIDGE.</p></div><div class="grid-two">
+        <article class="panel connect-card"><div class="platform-logo large">4</div><div class="eyebrow">TRADING PLATFORM</div><h2>MetaTrader 4</h2><p class="muted">Hubungkan terminal MT4 melalui bridge service yang Anda deploy.</p><div class="form-row"><label>Nama akun</label><input id="mt4Name" placeholder="Contoh: Akun MT4 Utama"></div><div class="form-row"><label>Nomor akun (opsional)</label><input id="mt4Account" placeholder="Nomor akun trading"></div><button class="btn btn-outline" data-connect="MT4">Siapkan koneksi MT4</button><div class="connect-state" id="mt4State">● Belum terhubung</div></article>
+        <article class="panel connect-card"><div class="platform-logo large">5</div><div class="eyebrow">TRADING PLATFORM</div><h2>MetaTrader 5</h2><p class="muted">Hubungkan terminal MT5 melalui bridge service yang Anda deploy.</p><div class="form-row"><label>Nama akun</label><input id="mt5Name" placeholder="Contoh: Akun MT5 Utama"></div><div class="form-row"><label>Nomor akun (opsional)</label><input id="mt5Account" placeholder="Nomor akun trading"></div><button class="btn btn-outline" data-connect="MT5">Siapkan koneksi MT5</button><div class="connect-state" id="mt5State">● Belum terhubung</div></article>
+      </div><div class="notice"><span>🔒</span><div><b>Keamanan koneksi</b><p>Jangan masukkan password investor/master, PIN, atau API secret ke demo ini. Implementasi produksi harus menggunakan backend terenkripsi dan autentikasi aman.</p></div></div></section>
+
+      <section class="page" id="signals"><div class="page-intro"><div class="eyebrow">MARKET INTELLIGENCE</div><h1>Sinyal Trading</h1><p>Panel sinyal contoh. Sinyal ini bukan rekomendasi atau instruksi trading.</p></div><div class="filter-row"><button class="filter active">Semua</button><button class="filter">BUY</button><button class="filter">SELL</button><span class="muted tiny">DATA SIMULASI</span></div><div class="signal-grid">
+        <article class="panel signal-card"><div class="signal-top"><b>XAUUSD</b><span class="buy-tag">BUY</span></div><div class="signal-price">2,340.50</div><small class="muted">Gold / USD · M15</small><div class="signal-levels"><div><small>ENTRY</small><b>2,340.50</b></div><div><small>STOP LOSS</small><b>2,332.00</b></div><div><small>TAKE PROFIT</small><b>2,357.50</b></div></div><div class="signal-foot"><span>Contoh sinyal</span><span>Risk 1:2</span></div></article>
+        <article class="panel signal-card"><div class="signal-top"><b>EURUSD</b><span class="sell-tag">SELL</span></div><div class="signal-price">1.08420</div><small class="muted">Euro / USD · H1</small><div class="signal-levels"><div><small>ENTRY</small><b>1.08420</b></div><div><small>STOP LOSS</small><b>1.08720</b></div><div><small>TAKE PROFIT</small><b>1.07820</b></div></div><div class="signal-foot"><span>Contoh sinyal</span><span>Risk 1:2</span></div></article>
+      </div></section>
+
+      <section class="page" id="positions"><div class="page-intro"><div class="eyebrow">LIVE TRADE MONITOR</div><h1>Posisi Trading</h1><p>Monitoring posisi terbuka dari akun yang terhubung.</p></div><article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>SYMBOL</th><th>TYPE</th><th>VOLUME</th><th>OPEN PRICE</th><th>SL</th><th>TP</th><th>P/L</th></tr></thead><tbody><tr><td><b>XAUUSD</b></td><td><span class="buy-tag">BUY</span></td><td>0.02</td><td>2,340.50</td><td>2,332.00</td><td>2,357.50</td><td class="positive">+$42.50</td></tr><tr><td><b>EURUSD</b></td><td><span class="sell-tag">SELL</span></td><td>0.01</td><td>1.08420</td><td>1.08720</td><td>1.07820</td><td class="positive">+$12.80</td></tr></tbody></table></div><p class="muted tiny pad">Contoh data. Tombol close order live memerlukan integrasi backend dan konfirmasi keamanan.</p></article></section>
+
+      <section class="page" id="risk"><div class="page-intro"><div class="eyebrow">CAPITAL PROTECTION</div><h1>Risk Management</h1><p>Atur batas risiko untuk konfigurasi EA. Pengaturan di sini tersimpan lokal sebagai demo.</p></div><article class="panel settings-panel"><div class="setting-line"><div><b>Risiko per transaksi</b><small>Persentase dari balance akun</small></div><div class="inline-input"><input id="riskInput" type="number" min="0.1" max="5" step="0.1" value="1"><span>%</span></div></div><div class="setting-line"><div><b>Maksimum posisi terbuka</b><small>Batasi jumlah transaksi aktif</small></div><input class="number-input" id="maxPositions" type="number" min="1" max="20" value="3"></div><div class="setting-line"><div><b>Batas kerugian harian</b><small>Daily drawdown limit</small></div><div class="inline-input"><input id="dailyLoss" type="number" min="1" max="50" value="3"><span>%</span></div></div><div class="setting-line"><div><b>Auto Stop Loss</b><small>Wajibkan SL pada setiap order EA</small></div><label class="switch"><input id="autoSl" type="checkbox" checked><span></span></label></div><div class="setting-line"><div><b>Auto Take Profit</b><small>Gunakan target TP pada order EA</small></div><label class="switch"><input id="autoTp" type="checkbox" checked><span></span></label></div><button class="btn btn-gold" id="saveRisk">Simpan pengaturan demo</button><p class="muted tiny" id="riskSaved">Perubahan belum dikirim ke terminal trading.</p></article></section>
+
+      <section class="page" id="history"><div class="page-intro"><div class="eyebrow">TRADE RECORDS</div><h1>Riwayat Trading</h1><p>Contoh catatan aktivitas trading.</p></div><article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>DATE</th><th>SYMBOL</th><th>TYPE</th><th>VOLUME</th><th>RESULT</th><th>STATUS</th></tr></thead><tbody><tr><td>12 Dec 2026</td><td>XAUUSD</td><td><span class="buy-tag">BUY</span></td><td>0.02</td><td class="positive">+$42.50</td><td>Closed</td></tr><tr><td>11 Dec 2026</td><td>EURUSD</td><td><span class="sell-tag">SELL</span></td><td>0.01</td><td class="positive">+$18.20</td><td>Closed</td></tr><tr><td>10 Dec 2026</td><td>GBPUSD</td><td><span class="buy-tag">BUY</span></td><td>0.01</td><td class="negative">-$8.40</td><td>Closed</td></tr></tbody></table></div></article></section>
+
+      <section class="page" id="settings"><div class="page-intro"><div class="eyebrow">PERSONALIZATION</div><h1>Pengaturan</h1><p>Preferensi tampilan dan profil pengguna.</p></div><article class="panel settings-panel"><div class="form-row"><label>Nama tampilan</label><input id="displayName" value="PAW FX Trader"></div><div class="form-row"><label>Email</label><input type="email" placeholder="nama@email.com"></div><div class="form-row"><label>Zona waktu</label><select><option>Asia/Jakarta (WIB)</option><option>Asia/Makassar (WITA)</option><option>Asia/Jayapura (WIT)</option></select></div><button class="btn btn-gold" id="saveProfile">Simpan profil demo</button><p class="muted tiny" id="profileSaved"></p></article><div class="notice"><span>⚙</span><div><b>Login & autentikasi produksi</b><p>Halaman ini adalah starter frontend. Untuk login/registrasi sungguhan, tambahkan backend, database, verifikasi email, session aman, dan reset password.</p></div></div></section>
+      <footer>© 2026 PAW FX EA BRIDGE <span>BUILT FOR DISCIPLINED TRADING</span></footer>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop" id="authModal"><div class="modal"><button class="modal-close" id="closeModal">×</button><div class="brand modal-brand"><span class="brand-mark">P</span><span>PAW FX <b>EA BRIDGE</b><small>MEMBER ACCESS</small></span></div><div class="tabs"><button class="tab active" data-tab="login">Login</button><button class="tab" data-tab="register">Daftar</button></div><form id="authForm"><label>Alamat email</label><input type="email" required placeholder="nama@email.com"><label>Password</label><input type="password" required minlength="8" placeholder="Minimal 8 karakter"><button class="btn btn-gold full" type="submit" id="authSubmit">Login demo</button><p class="muted tiny" id="authMessage">Demo UI saja — belum membuat akun sungguhan.</p></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>

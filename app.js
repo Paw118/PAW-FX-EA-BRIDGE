@@ -1,0 +1,16 @@
+const $=(s)=>document.querySelector(s), $$=(s)=>document.querySelectorAll(s);
+const titles={overview:"Overview",accounts:"Akun & Koneksi",signals:"Sinyal Trading",positions:"Posisi Trading",risk:"Risk Management",history:"Riwayat Trading",settings:"Pengaturan"};
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function navigate(){const page=(location.hash||"#overview").slice(1);const target=titles[page]?page:"overview";$$(".page").forEach(p=>p.classList.toggle("active",p.id===target));$$(".nav-link").forEach(a=>a.classList.toggle("active",a.dataset.page===target));$("#pageTitle").textContent=titles[target];$("#sidebar").classList.remove("open")}
+window.addEventListener("hashchange",navigate);navigate();
+$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
+$("#todayLabel").textContent=new Intl.DateTimeFormat("id-ID",{dateStyle:"long"}).format(new Date());
+$("#profileBtn").onclick=()=>$("#authModal").classList.add("show");$("#closeModal").onclick=()=>$("#authModal").classList.remove("show");
+let authMode="login";$$(".tab").forEach(b=>b.onclick=()=>{authMode=b.dataset.tab;$$(".tab").forEach(x=>x.classList.toggle("active",x===b));$("#authSubmit").textContent=authMode==="login"?"Login demo":"Daftar demo";$("#authMessage").textContent="Demo UI saja — belum membuat akun sungguhan."});
+$("#authForm").onsubmit=e=>{e.preventDefault();$("#authMessage").textContent="Form berhasil divalidasi di demo. Autentikasi server belum tersedia.";toast("Form demo tervalidasi.");};
+$$("[data-connect]").forEach(b=>b.onclick=()=>{const p=b.dataset.connect;const name=$("#"+p.toLowerCase()+"Name").value.trim();if(!name){toast("Isi nama akun terlebih dahulu.");return;}$("#"+p.toLowerCase()+"State").textContent="● Konfigurasi tersimpan lokal · Menunggu bridge backend";toast("Konfigurasi "+p+" disimpan di browser demo.");});
+$("#eaToggle").onchange=e=>{e.target.checked=false;$("#eaMessage").textContent="Kontrol live dikunci: backend dan terminal belum terhubung.";toast("EA belum dapat diaktifkan pada mode demo.");};
+$("#saveRisk").onclick=()=>{const risk=Number($("#riskInput").value),max=Number($("#maxPositions").value),loss=Number($("#dailyLoss").value);if(!(risk>=.1&&risk<=5&&max>=1&&max<=20&&loss>=1&&loss<=50)){toast("Periksa batas nilai input.");return;}localStorage.setItem("pawfx-risk",JSON.stringify({risk,max,loss,sl:$("#autoSl").checked,tp:$("#autoTp").checked}));$("#riskMini").textContent=risk.toFixed(1)+"%";$("#posMini").textContent=max;$("#riskSaved").textContent="Tersimpan di browser ini. Belum dikirim ke MT4/MT5.";toast("Pengaturan demo tersimpan.");};
+try{const r=JSON.parse(localStorage.getItem("pawfx-risk"));if(r){$("#riskInput").value=r.risk;$("#maxPositions").value=r.max;$("#dailyLoss").value=r.loss;$("#autoSl").checked=r.sl;$("#autoTp").checked=r.tp;$("#riskMini").textContent=r.risk.toFixed(1)+"%";$("#posMini").textContent=r.max;}}catch(e){}
+$("#saveProfile").onclick=()=>{$("#profileSaved").textContent="Profil demo disimpan pada sesi browser ini.";toast("Profil demo disimpan.");};
+$$(".filter").forEach(b=>b.onclick=()=>{$$(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");toast("Filter demo: "+b.textContent);});
